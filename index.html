@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding of Rendy &amp; Liska, 25 Desember 2026</title>
+<meta property="og:image" content="https://rendy1606.github.io/Undangan-Pernikahan/Foto/mpp(1).jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== WARNA (ubah di sini kalau mau ganti tema) ===== */
+:root{
+  --ink:#3f2917;      /* hijau tua */
+  --sage:#fbd98f;     /* hijau sage */
+  --mist:#ffffff;     /* latar terang */
+  --rose:#fff2c9;     /* dusty rose */
+  --gold:#b39a63;     /* emas lembut */
+  --white:#fff;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--mist);line-height:1.75;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden;height:100vh}
+.wrap{max-width:480px;margin:0 auto;background:var(--mist);min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.08)}
+img{max-width:100%;display:block}
+
+/* ===== COVER ===== */
+#cover{
+  position:fixed;inset:0;z-index:50;display:flex;justify-content:center;
+  transition:transform 1.2s cubic-bezier(.77,0,.18,1),opacity 1s ease;
+}
+#cover.open{transform:translateY(-100%);opacity:0;pointer-events:none}
+.cover-box{
+  width:100%;max-width:480px;height:100%;position:relative;color:#fff;text-align:center;
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+  padding:max(56px,env(safe-area-inset-top)) 28px max(48px,env(safe-area-inset-bottom));
+  /* GANTI foto cover di sini */
+  background:
+    linear-gradient(180deg,rgba(36, 49, 43, 0) 0%,rgba(36, 49, 43, 0) 40%,rgba(49, 36, 36, 0.811) 100%),
+    url('Foto/mpp(1).jpg') center/cover no-repeat,
+    linear-gradient(160deg,#6f857000,#24312b00);
+}
+.cover-top .tw{font-family:var(--serif);font-style:italic;font-size:1.35rem;letter-spacing:.04em;opacity:.95}
+.cover-top .names{font-family:var(--serif);font-weight:600;font-size:3.1rem;line-height:1.05;margin-top:6px}
+.cover-top .amp{font-style:italic;color:var(--rose);font-weight:500;margin:0 .1em}
+.cover-bottom{width:100%}
+.parents{font-size:.95rem;letter-spacing:.08em;margin-bottom:4px}
+.parents b{font-weight:500}
+.guest{margin:18px 0 22px;font-size:.9rem}
+.guest strong{display:block;font-family:var(--serif);font-size:1.4rem;font-weight:600;margin-top:2px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;text-decoration:none;
+  font-family:var(--sans);font-size:.95rem;font-weight:400;letter-spacing:.04em;
+  padding:13px 30px;border-radius:999px;background:var(--rose);color:var(--ink);
+  transition:transform .2s,background .2s;
+}
+.btn:hover{transform:translateY(-2px);background:#e4b7b2}
+.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btn:focus-visible,.music:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ===== SECTION UMUM ===== */
+section{padding:84px 28px;text-align:center;position:relative}
+h2{font-family:var(--serif);font-weight:600;font-size:2.1rem;line-height:1.2;margin-bottom:16px}
+.sub{font-size:.95rem;opacity:.8}
+.ornament{width:56px;height:1px;background:var(--gold);margin:22px auto}
+.dark{background:var(--ink);color:#fff}
+.dark .ornament{background:var(--rose)}
+
+/* Fade in saat scroll */
+.fade{opacity:0;transform:translateY(34px);transition:opacity 1.3s ease,transform 1.3s ease}
+.fade.show{opacity:1;transform:none}
+.d1{transition-delay:.15s}.d2{transition-delay:.3s}.d3{transition-delay:.45s}
+
+/* ===== HERO SETELAH BUKA ===== */
+#hero{padding-top:110px;padding-bottom:90px;background:linear-gradient(180deg,#b88f6f,#ffffff)}
+#hero .tw{font-family:var(--serif);font-style:italic;font-size:1.4rem}
+#hero .big{font-family:var(--serif);font-weight:600;font-size:3.4rem;line-height:1.05;margin:8px 0 18px}
+#hero .amp{font-style:italic;color:var(--ink)}
+.date-pill{display:inline-block;border:1px solid var(--ink);color:var(--ink);padding:6px 22px;border-radius:999px;font-size:.9rem;letter-spacing:.08em}
+
+/* ===== AYAT ===== */
+.ayat{font-family:var(--serif);font-size:1.35rem;font-style:italic;line-height:1.7;margin:20px 0 14px}
+.arab{font-size:1.7rem;line-height:2.1;direction:rtl;font-family:'Amiri','Scheherazade New',serif;margin-bottom:8px}
+.src{font-size:.9rem;letter-spacing:.06em;color:var(--sage)}
+
+/* ===== MEMPELAI ===== */
+.couple{margin-top:40px}
+.arch{
+  width:230px;height:300px;margin:0 auto 22px;overflow:hidden;
+  border-radius:115px 115px 14px 14px;border:5px solid #fff;
+  box-shadow:0 14px 34px rgba(36,49,43,.18);
+  background:linear-gradient(160deg,var(--sage),#857f6f);
+}
+.arch img{width:100%;height:100%;object-fit:cover}
+.couple h3{font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1.2}
+.couple p{font-size:.95rem;opacity:.85}
+.and{font-family:var(--serif);font-style:italic;font-size:3rem;color:var(--rose);margin:34px 0 28px}
+
+/* ===== ACARA ===== */
+.event{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:30px 22px;margin:26px 0}
+.event h3{font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--rose)}
+.event .tgl{font-size:1.15rem;margin:6px 0 2px;font-weight:400}
+.event p{font-size:.95rem;opacity:.9}
+.count{display:flex;justify-content:center;gap:10px;margin:28px 0 4px}
+.count div{background:rgba(255,255,255,.1);border-radius:14px;padding:12px 0;width:72px}
+.count b{display:block;font-family:var(--serif);font-size:1.9rem;font-weight:600;line-height:1.1}
+.count span{font-size:.75rem;opacity:.8}
+
+/* ===== GIFT ===== */
+.card{background:#fff;border-radius:20px;padding:26px 20px;margin:18px 0;box-shadow:0 10px 28px rgba(36,49,43,.1)}
+.bank{font-family:var(--serif);font-size:1.4rem;font-weight:600;color:var(--gold)}
+.rek{font-size:1.6rem;letter-spacing:.1em;font-weight:400;margin:4px 0}
+.an{font-size:.9rem;opacity:.8;margin-bottom:14px}
+.btn.copy{padding:10px 24px;font-size:.88rem;background:var(--ink);color:#fff}
+.btn.copy:hover{background:#3a4c43}
+.btn.copy.done{background:var(--sage);color:var(--ink)}
+
+/* ===== PENUTUP ===== */
+#closing{background:linear-gradient(180deg,#ffffff,#e2cfc1);padding-bottom:110px}
+.sign{font-family:var(--serif);font-style:italic;font-size:1.5rem;margin-top:26px;line-height:1.5}
+.sign b{font-weight:600;font-style:normal;display:block;font-size:1.7rem}
+footer{padding:22px;text-align:center;font-size:.8rem;opacity:.6;background:#dfe7dc}
+
+/* ===== TOMBOL MUSIK ===== */
+.music{
+  position:fixed;right:max(16px,calc(50% - 224px));bottom:22px;z-index:40;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--ink);color:#fff;font-size:1.2rem;cursor:pointer;display:none;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+.music.on{display:block}
+.music.play{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  .fade{transition:opacity .4s;transform:none}
+  #cover{transition:opacity .4s}.music.play{animation:none}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- ================= COVER ================= -->
+<div id="cover">
+  <div class="cover-box">
+    <div class="cover-top">
+      <div class="tw">The Wedding Of</div>
+      <div class="names">Rendy <span class="amp">&amp;</span> Liska</div>
+    </div>
+    <div class="cover-bottom">
+      <!-- NAMA ORANG TUA (ubah di sini) -->
+      <p class="parents"><b>Koes (AC)</b> &amp; <b>Hadijah (Yayah)</b></p>
+      <div class="guest">Kepada Yth.<strong id="guestName">Bapak/Ibu/Saudara/i</strong></div>
+      <button class="btn" id="openBtn" type="button">✉ Buka Undangan</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <section id="hero">
+    <div class="fade"><p class="tw">The Wedding Of</p></div>
+    <div class="fade d1"><h1 class="big">Rendy <span class="amp">&amp;</span> Liska</h1></div>
+    <div class="fade d2"><span class="date-pill">Jum'at, 25 Desember 2026</span></div>
+  </section>
+
+  <!-- ================= (1) AYAT AR-RUM 21 ================= -->
+  <section>
+    <div class="fade d1">
+      <p class="ayat">“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”</p>
+      <p class="src">QS. Ar-Rum : 21</p>
+    </div>
+  </section>
+
+  <!-- ================= (2) MEMPELAI ================= -->
+  <section class="dark">
+    <div class="fade">
+      <h2>Mempelai</h2>
+      <p class="sub">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menikahkan putra-putri kami:</p>
+      <div class="ornament"></div>
+    </div>
+
+    <div class="couple fade">
+      <div class="arch"><img src="Foto/2.jpg" alt="Rendy" onerror="this.style.display='none'"></div>
+      <h3>Rendy Yogista Wihardi, S.T</h3>
+      <p>Putra dari<br>Bapak Koes (AC) &amp; Ibu Hadijah (Yayah)</p>
+    </div>
+
+    <div class="and fade">&amp;</div>
+
+    <div class="couple fade">
+      <div class="arch"><img src="Foto/3.jpg" alt="Liska" onerror="this.style.display='none'"></div>
+      <h3>Liska Setia Ningsih</h3>
+      <p>Putri dari<br>Bapak Suratno &amp; Ibu Atisah</p>
+    </div>
+  </section>
+
+  <!-- ================= (3) KATA PENGANTAR ================= -->
+  <section>
+    <div class="fade">
+      <h2>Dengan Rasa Syukur</h2>
+      <div class="ornament"></div>
+    </div>
+    <div class="fade d1">
+      <p>Dengan rasa syukur kepada Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami. Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai.</p>
+    </div>
+  </section>
+
+  <!-- ================= (4) ACARA ================= -->
+  <section class="dark">
+    <div class="fade">
+      <h2>Waktu &amp; Tempat</h2>
+      <div class="ornament"></div>
+    </div>
+
+    <div class="fade d1">
+      <div class="count" id="countdown" aria-label="Hitung mundur acara">
+        <div><b id="cd-d">0</b><span>Hari</span></div>
+        <div><b id="cd-h">0</b><span>Jam</span></div>
+        <div><b id="cd-m">0</b><span>Menit</span></div>
+        <div><b id="cd-s">0</b><span>Detik</span></div>
+      </div>
+    </div>
+
+    <div class="event fade">
+      <h3>Akad Nikah</h3>
+      <p class="tgl">Sabtu, 26 Desember 2026</p>
+      <p>Pukul 07.30 WIB – selesai</p>
+    </div>
+
+    <div class="event fade">
+      <h3>Syukuran</h3>
+      <p class="tgl">Jum'at, 25 Desember 2026</p>
+      <p>Pukul 09.00 WIB – selesai</p>
+      <div class="ornament"></div>
+      <p><b style="font-weight:500">Jl. Mayor Idma, No.99, RT.06, RW.02, Desa Babakanmulya, Kecamatan Jalaksana, Kabupaten Kuningan</b></p>
+    </div>
+
+    <div class="fade">
+      <!-- GANTI link Google Maps di href berikut -->
+      <a class="btn" id="mapBtn" href="https://maps.app.goo.gl/a4mZMhr4ceTPxkB29" target="_blank" rel="noopener">📍 Buka Google Maps</a>
+    </div>
+  </section>
+
+  <!-- ================= (5) VIRTUAL GIFT ================= -->
+  <section>
+    <div class="fade">
+      <h2>Kado Digital</h2>
+      <p class="sub">Doa restu Anda adalah hadiah terbaik bagi kami. Namun jika ingin mengirimkan tanda kasih, dapat melalui:</p>
+      <div class="ornament"></div>
+    </div>
+
+    <div class="card fade">
+      <div class="bank">Bank BCA</div>
+      <div class="rek" id="rek1">2992255707</div>
+      <div class="an">a.n. KUSNA</div>
+      <button class="btn copy" type="button" data-target="rek1">Salin Nomor</button>
+    </div>
+
+    <div class="card fade">
+      <div class="bank">Bank BCA</div>
+      <div class="rek" id="rek2">2990647758</div>
+      <div class="an">a.n. HADIJAH</div>
+      <button class="btn copy" type="button" data-target="rek2">Salin Nomor</button>
+    </div>
+  </section>
+
+  <!-- ================= (6) PENUTUP ================= -->
+  <section id="closing">
+    <div class="fade">
+      <h2>Terima Kasih</h2>
+      <div class="ornament"></div>
+      <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada putra-putri kami. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.</p>
+    </div>
+    <div class="fade d1">
+      <p class="sign">Wassalamu’alaikum Warahmatullahi Wabarakatuh<br><br>Kami yang berbahagia,<b>Koes (AC) &amp; Hadijah (Yayah)</b><span style="font-size:1.1rem">beserta keluarga besar</span></p>
+    </div>
+  </section>
+  <footer>Rendy &amp; Liska · 2026</footer>
+</main>
+
+<!-- Musik latar (opsional): isi src dengan nama file mp3, mis. "musik.mp3" -->
+<audio id="bgm" loop preload="none" src="Musik/teww.mp3"></audio>
+<button class="music" id="musicBtn" type="button" aria-label="Putar atau jeda musik">♪</button>
+
+<script>
+/* ===== PENGATURAN (ubah di sini) ===== */
+const EVENT_DATE = new Date('2026-12-25T08:00:00+07:00'); // waktu acara (WIB)
+const EVENT_TITLE = 'Pernikahan Rendy & Liska';
+const EVENT_PLACE = 'Nama Gedung / Rumah, Alamat lengkap';
+
+/* ===== Nama tamu dari link: undangan.html?to=Pak%20Budi ===== */
+try{
+  const to = new URLSearchParams(location.search).get('to');
+  if(to) document.getElementById('guestName').textContent = to;
+}catch(e){}
+
+/* ===== Buka undangan ===== */
+const cover = document.getElementById('cover');
+const bgm = document.getElementById('bgm');
+const musicBtn = document.getElementById('musicBtn');
+document.getElementById('openBtn').addEventListener('click', () => {
+  cover.classList.add('open');
+  document.body.classList.remove('locked');
+  window.scrollTo(0,0);
+  if(bgm.getAttribute('src')){
+    musicBtn.classList.add('on');
+    bgm.play().then(()=>musicBtn.classList.add('play')).catch(()=>{});
+  }
+  setTimeout(()=>document.querySelectorAll('#hero .fade').forEach(el=>el.classList.add('show')),500);
+});
+musicBtn.addEventListener('click', () => {
+  if(bgm.paused){bgm.play();musicBtn.classList.add('play')}
+  else{bgm.pause();musicBtn.classList.remove('play')}
+});
+
+/* ===== Fade in saat scroll ===== */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+},{threshold:.15, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+
+/* ===== Hitung mundur ===== */
+function tick(){
+  let diff = Math.max(0, EVENT_DATE - new Date());
+  const d = Math.floor(diff/864e5); diff %= 864e5;
+  const h = Math.floor(diff/36e5);  diff %= 36e5;
+  const m = Math.floor(diff/6e4);   diff %= 6e4;
+  const s = Math.floor(diff/1e3);
+  document.getElementById('cd-d').textContent = d;
+  document.getElementById('cd-h').textContent = h;
+  document.getElementById('cd-m').textContent = m;
+  document.getElementById('cd-s').textContent = s;
+}
+tick(); setInterval(tick,1000);
+
+/* ===== Salin nomor rekening ===== */
+document.querySelectorAll('.btn.copy').forEach(btn=>{
+  btn.addEventListener('click', async ()=>{
+    const text = document.getElementById(btn.dataset.target).textContent.trim();
+    try{
+      await navigator.clipboard.writeText(text);
+    }catch(e){
+      const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy')}catch(_){}
+      t.remove();
+    }
+    const old = btn.textContent;
+    btn.textContent = '✓ Tersalin'; btn.classList.add('done');
+    setTimeout(()=>{btn.textContent=old;btn.classList.remove('done')},2000);
+  });
+});
+
+/* ===== Simpan ke Google Calendar ===== */
+(function(){
+  const fmt = d => d.toISOString().replace(/[-:]|\.\d{3}/g,'');
+  const end = new Date(EVENT_DATE.getTime()+4*36e5);
+  document.getElementById('calBtn').href =
+    'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    +'&text='+encodeURIComponent(EVENT_TITLE)
+    +'&dates='+fmt(EVENT_DATE)+'/'+fmt(end)
+    +'&location='+encodeURIComponent(EVENT_PLACE);
+})();
+document.getElementById('calBtn').setAttribute('target','_blank');
+</script>
+</body>
+</html>
